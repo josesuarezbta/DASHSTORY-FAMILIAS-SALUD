@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Familias Canarias: Una Historia de Salud y Bienestar</title>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background: #f5f5f0;
+            color: #2c2c2c;
+            line-height: 1.8;
+            padding: 0;
+        }
+
+        /* HEADER ESTILO ARTÍCULO */
+        .article-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 40px;
+            text-align: center;
+            border-bottom: 5px solid #e94560;
+        }
+
+        .article-title {
+            font-size: 48px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .article-subtitle {
+            font-size: 24px;
+            opacity: 0.9;
+            font-style: italic;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        .article-meta {
+            font-size: 14px;
+            opacity: 0.8;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* CONTENEDOR PRINCIPAL */
+        .story-container {
+            max-width: 900px;
+            margin: 60px auto;
+            background: white;
+            padding: 60px 80px;
+            box-shadow: 0 0 40px rgba(0,0,0,0.1);
+        }
+
+        /* SECCIONES DE LA HISTORIA */
+        .chapter {
+            margin-bottom: 60px;
+        }
+
+        .chapter-number {
+            font-size: 14px;
+            color: #667eea;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .chapter-title {
+            font-size: 36px;
+            color: #1a1a2e;
+            margin-bottom: 25px;
+            line-height: 1.3;
+            font-weight: bold;
+        }
+
+        .chapter-content {
+            font-size: 18px;
+            color: #444;
+            margin-bottom: 25px;
+        }
+
+        .chapter-content p {
+            margin-bottom: 20px;
+        }
+
+        /* CITAS DESTACADAS */
+        .pullquote {
+            font-size: 28px;
+            line-height: 1.4;
+            color: #1a1a2e;
+            font-style: italic;
+            font-weight: bold;
+            margin: 50px 0;
+            padding: 40px;
+            background: #fff9e6;
+            border-left: 8px solid #667eea;
+            position: relative;
+        }
+
+        .pullquote::before {
+            content: '"';
+            font-size: 80px;
+            color: #667eea;
+            opacity: 0.3;
+            position: absolute;
+            top: 20px;
+            left: 10px;
+        }
+
+        /* NÚMEROS DESTACADOS */
+        .stat-highlight {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 20px;
+            margin: 0 5px;
+        }
+
+        /* CAJAS INFORMATIVAS */
+        .infobox {
+            background: #f0f7ff;
+            border-left: 5px solid #4a90e2;
+            padding: 30px;
+            margin: 40px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .infobox-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #1a1a2e;
+            margin-bottom: 15px;
+        }
+
+        .infobox p {
+            margin-bottom: 12px;
+            font-size: 16px;
+        }
+
+        .infobox.warning {
+            background: #fff3e0;
+            border-left-color: #ff9800;
+        }
+
+        .infobox.success {
+            background: #e8f5e9;
+            border-left-color: #4caf50;
+        }
+
+        .infobox.alert {
+            background: #ffebee;
+            border-left-color: #e94560;
+        }
+
+        /* LISTA NARRATIVA */
+        .narrative-list {
+            margin: 30px 0;
+            padding-left: 0;
+            list-style: none;
+        }
+
+        .narrative-list li {
+            margin-bottom: 20px;
+            padding-left: 50px;
+            position: relative;
+            font-size: 17px;
+        }
+
+        .narrative-list li::before {
+            content: "→";
+            position: absolute;
+            left: 15px;
+            color: #667eea;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        /* DATOS EN CONTEXTO */
+        .data-story {
+            background: #fafafa;
+            padding: 35px;
+            margin: 40px 0;
+            border-radius: 8px;
+            border-top: 3px solid #667eea;
+        }
+
+        .data-story-title {
+            font-size: 22px;
+            font-weight: bold;
+            color: #1a1a2e;
+            margin-bottom: 20px;
+        }
+
+        /* PIE DE PÁGINA */
+        .story-footer {
+            margin-top: 80px;
+            padding-top: 40px;
+            border-top: 2px solid #ddd;
+            text-align: center;
+            color: #888;
+            font-size: 14px;
+        }
+
+        /* BARRA DE PROGRESO DE LECTURA */
+        .reading-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 5px;
+            background: #667eea;
+            z-index: 1000;
+            transition: width 0.1s;
+        }
+
+        /* NUMERACIÓN VISUAL */
+        .step-number {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: #667eea;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            font-weight: bold;
+            margin-right: 15px;
+            font-size: 18px;
+        }
+
+        .timeline-item {
+            padding-left: 70px;
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .timeline-item .step-number {
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .story-container {
+                padding: 40px 30px;
+                margin: 30px 20px;
+            }
+
+            .article-title {
+                font-size: 32px;
+            }
+
+            .chapter-title {
+                font-size: 28px;
+            }
+
+            .pullquote {
+                font-size: 22px;
+                padding: 25px;
+            }
+        }
+
+        /* ANIMACIONES */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .chapter {
+            animation: fadeInUp 0.6s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- BARRA DE PROGRESO -->
+    <div class="reading-progress" id="readingProgress"></div>
+
+    <!-- HEADER -->
+    <div class="article-header">
+        <div class="article-title">
+            Familias Canarias:<br>
+            Una Radiografía de Salud, Bienestar y Vida Cotidiana
+        </div>
+        <div class="article-subtitle">
+            Cuando las estadísticas revelan historias reales
+        </div>
+        <div class="article-meta">
+            Programa de Promoción de la Salud<br>
+            Canarias, 2024-2025 • 32 Familias • Una Comunidad
+        </div>
+    </div>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <div class="story-container">
+
+        <!-- INTRODUCCIÓN -->
+        <div class="chapter">
+            <div class="chapter-number">Introducción</div>
+            <div class="chapter-title">Conociendo a Nuestras Familias</div>
+            <div class="chapter-content">
+                <p>Imagina que pudieras entrar en 32 hogares canarios y conocer íntimamente cómo viven, qué comen, cómo manejan el estrés, qué saben sobre salud, y cuáles son sus mayores preocupaciones. Eso es exactamente lo que hicimos.</p>
+                
+                <p>Durante meses, trabajamos con familias de estudiantes de primaria y secundaria, recopilando información no solo sobre números y estadísticas, sino sobre vidas reales. Queríamos entender cómo están realmente las familias canarias: no la imagen idealizada, no lo que deberíamos ser, sino cómo somos de verdad.</p>
+                
+                <p>Lo que descubrimos es una historia fascinante de fortalezas, desafíos, y sobre todo, de familias haciendo lo mejor que pueden en un mundo complejo. Esta es su historia.</p>
+            </div>
+        </div>
+
+        <!-- CAPÍTULO 1: QUIÉNES SON -->
+        <div class="chapter">
+            <div class="chapter-number">Capítulo 1</div>
+            <div class="chapter-title">Quiénes Son: El Retrato de las Familias</div>
+            <div class="chapter-content">
+                <p>Si tuvieras que imaginar al participante típico de nuestro estudio, sería así: <span class="stat-highlight">una madre</span> de entre 40 y 50 años, con formación profesional, de clase media, que se ocupa casi en solitario (o con poca ayuda) de responder sobre la salud y educación de sus hijos.</p>
+
+                <p>Los números son contundentes: <span class="stat-highlight">90.6% son mujeres</span> (madres) y solo <span class="stat-highlight">9.4% son hombres</span> (padres). ¿Qué nos dice esto? Que en Canarias, como en muchos otros lugares, las madres siguen siendo las principales responsables de la salud familiar y la educación de los hijos.</p>
+            </div>
+
+            <div class="pullquote">
+                9 de cada 10 personas que respondieron sobre la salud y bienestar familiar fueron madres. Los padres siguen siendo voces minoritarias en estos temas.
+            </div>
+
+            <div class="chapter-content">
+                <p>El perfil educativo de estas familias es interesante: casi el <span class="stat-highlight">68%</span> tiene formación profesional o estudios superiores. No estamos hablando de familias sin recursos educativos. De hecho:</p>
+            </div>
+
+            <div class="data-story">
+                <div class="data-story-title">📚 Nivel Educativo</div>
+                <ul class="narrative-list">
+                    <li><strong>38.7%</strong> tiene formación profesional</li>
+                    <li><strong>29.0%</strong> tiene estudios superiores (universidad)</li>
+                    <li><strong>19.4%</strong> completó la educación secundaria</li>
+                    <li><strong>12.9%</strong> tiene estudios primarios</li>
+                </ul>
+            </div>
+
+            <div class="chapter-content">
+                <p>Económicamente, la realidad es clara: <span class="stat-highlight">77.4%</span> se identifica como clase media y <span class="stat-highlight">22.6%</span> como clase baja. Ninguna familia se identificó como clase alta. Esto nos da una pista importante sobre el contexto socioeconómico de las zonas donde realizamos el estudio.</p>
+            </div>
+
+            <div class="infobox warning">
+                <div class="infobox-title">💡 Lo Que Esto Significa</div>
+                <p>Estamos trabajando principalmente con familias de clase media trabajadora: personas que tienen educación, que trabajan, pero que probablemente tienen que ajustar presupuestos y hacer malabares para llegar a fin de mes. No son familias en pobreza extrema, pero tampoco familias con abundancia de recursos.</p>
+            </div>
+
+            <div class="chapter-content">
+                <p>Y aquí viene un dato importante: <span class="stat-highlight">74.2%</span> reportan que NO han tenido problemas preocupantes de conducta con sus hijos en el último mes. Pero eso significa que <span class="stat-highlight">25.8%</span> —aproximadamente 1 de cada 4 familias— SÍ ha tenido algún problema de conducta que les preocupa.</p>
+
+                <p>¿Es mucho o poco? Depende de cómo lo mires. Por un lado, 3 de cada 4 familias están manejando bien la conducta de sus hijos. Por otro lado, 1 de cada 4 familias está lidiando con desafíos conductuales que merecen atención y apoyo.</p>
+            </div>
+        </div>
+
+        <!-- CAPÍTULO 2: SALUD Y ALIMENTACIÓN -->
+        <div class="chapter">
+            <div class="chapter-number">Capítulo 2</div>
+            <div class="chapter-title">Cómo Viven: Salud, Alimentación y Bienestar</div>
+            <div class="chapter-content">
+                <p>Ahora que conocemos quiénes son, hablemos de cómo viven. Empecemos con algo fundamental: ¿qué comen?</p>
+
+                <p>Cuando preguntamos a las familias sobre sus hábitos de alimentación, las respuestas fueron interesantes. La mayoría —<span class="stat-highlight">59.4%</span>— describió sus hábitos como "normales". No buenos, no malos, sino normales. Solo <span class="stat-highlight">12.5%</span> se consideraba con hábitos muy saludables.</p>
+            </div>
+
+            <div class="data-story">
+                <div class="data-story-title">🍎 ¿Cómo Comen las Familias?</div>
+                <div class="timeline-item">
+                    <span class="step-number">59%</span>
+                    <strong style="font-size: 18px;">Hábitos "Normales"</strong>
+                    <p style="margin-top: 10px;">La mayoría de las familias come de forma "normal": ni especialmente saludable ni especialmente problemática. Probablemente tienen una mezcla de comidas caseras y procesadas, frutas y verduras ocasionales, y algunos excesos de vez en cuando.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <span class="step-number">25%</span>
+                    <strong style="font-size: 18px;">Bastante Saludables</strong>
+                    <p style="margin-top: 10px;">Un cuarto de las familias hace un esfuerzo consciente por comer bien: más frutas, verduras, comidas caseras. No son perfectos, pero definitivamente van por buen camino.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <span class="step-number">13%</span>
+                    <strong style="font-size: 18px;">Muy Saludables</strong>
+                    <p style="margin-top: 10px;">Un pequeño grupo tiene hábitos excelentes: dieta equilibrada, poca comida procesada, énfasis en alimentos frescos. Son los referentes del grupo.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <span class="step-number">3%</span>
+                    <strong style="font-size: 18px;">Poco Saludables</strong>
+                    <p style="margin-top: 10px;">Solo el 3% reconoce abiertamente que sus hábitos no son buenos. Estas familias necesitan apoyo nutricional urgente.</p>
+                </div>
+            </div>
+
+            <div class="chapter-content">
+                <p>La pregunta del millón es: ¿están contentas las familias con su vida? Para responder esto, les pedimos que calificaran su calidad de vida en una escala del 1 al 5.</p>
+
+                <p>El promedio fue <span class="stat-highlight">3.75 de 5</span>. No es perfecto, pero tampoco es malo. Es como decir: "Estoy bien, podría estar mejor, pero definitivamente no estoy mal."</p>
+            </div>
+
+            <div class="infobox">
+                <div class="infobox-title">😊 Desglose de Calidad de Vida</div>
+                <ul class="narrative-list">
+                    <li><strong>62.5%</strong> calificó su vida con 4 de 5 (bastante satisfechos)</li>
+                    <li><strong>31.3%</strong> le dio un 3 de 5 (ni bien ni mal, en el medio)</li>
+                    <li><strong>6.3%</strong> alcanzó el máximo: 5 de 5 (completamente satisfechos)</li>
+                </ul>
+                <p style="margin-top: 15px;">Nadie calificó su vida por debajo de 3. Esto sugiere que aunque hay desafíos, las familias mantienen un nivel básico de bienestar.</p>
+            </div>
+
+            <div class="chapter-content">
+                <p>Otro aspecto crucial: ¿quién se ocupa de la crianza y educación de los hijos?</p>
+
+                <p><span class="stat-highlight">56.3%</span> comparte la responsabilidad con su pareja conviviente. Es el escenario ideal: dos adultos trabajando juntos. Pero la realidad es más compleja para muchas familias.</p>
+
+                <p><span class="stat-highlight">34.4%</span> cuenta con apoyo extendido: abuelos, tíos, otros familiares. En Canarias, como en muchas culturas, la familia extendida sigue siendo un pilar fundamental.</p>
+
+                <p>Y aquí está el dato que más nos preocupa: <span class="stat-highlight">9.4%</span> se ocupa en solitario de la crianza. Sin pareja, sin apoyo extendido. Estas son las familias más vulnerables, las que más necesitan redes de apoyo comunitario.</p>
+            </div>
+
+            <div class="infobox alert">
+                <div class="infobox-title">⚠️ Las Familias Solitarias</div>
+                <p>Imagina criar hijos completamente solo: tomar todas las decisiones, manejar todas las crisis, no tener con quién desahogarte al final del día. Ese es el día a día del 9.4% de nuestras familias. Son las que más apoyo necesitan.</p>
+            </div>
+        </div>
+
+        <!-- CAPÍTULO 3: EDAD Y CONTEXTO -->
+        <div class="chapter">
+            <div class="chapter-number">Capítulo 3</div>
+            <div class="chapter-title">El Factor Edad: ¿Quiénes Están Criando a la Próxima Generación?</div>
+            <div class="chapter-content">
+                <p>La mayoría de los padres y madres que participaron están en el rango de <span class="stat-highlight">40-50 años</span>. Son personas que probablemente nacieron en los años 70s y 80s, que crecieron en una era pre-internet, y que ahora están criando hijos en un mundo completamente digitalizado.</p>
+
+                <p>Esta brecha generacional es importante. Los padres de 40-50 años tienen que navegar desafíos que sus propios padres nunca enfrentaron: redes sociales, ciberbullying, acceso ilimitado a información (buena y mala), y una cultura juvenil que evoluciona a velocidad de vértigo.</p>
+            </div>
+
+            <div class="pullquote">
+                Los padres de hoy están criando a la primera generación que nunca ha conocido un mundo sin smartphones. Es un territorio completamente nuevo.
+            </div>
+        </div>
+
+        <!-- CAPÍTULO 4: CONSUMO DE SUSTANCIAS -->
+        <div class="chapter">
+            <div class="chapter-number">Capítulo 4</div>
+            <div class="chapter-title">La Verdad Incómoda: Consumo de Sustancias en las Familias</div>
+            <div class="chapter-content">
+                <p>Aquí viene la parte más delicada de nuestro estudio. Porque cuando hablamos de prevención de adicciones, no podemos ignorar la realidad del consumo actual en las familias.</p>
+
+                <p>El dato más impactante: <span class="stat-highlight">87.1% de las familias</span> reportan policonsumo. ¿Qué significa esto? Que consumen 3 o más sustancias de forma regular o ocasional.</p>
+
+                <p>Antes de alarmarse, es importante entender qué incluye este "policonsumo". No estamos hablando solo de drogas ilegales. Incluye:</p>
+            </div>
+
+            <div class="data-story">
+                <div class="data-story-title">💊 ¿Qué Sustancias Consumen las Familias?</div>
+                <ul class="narrative-list">
+                    <li><strong>Café:</strong> La sustancia estimulante más común. Casi todas las familias lo consumen.</li>
+                    <li><strong>Alcohol:</strong> Presente en la gran mayoría de hogares, principalmente en contextos sociales.</li>
+                    <li><strong>Tabaco:</strong> Aunque va disminuyendo, sigue presente en muchas familias.</li>
+                    <li><strong>Medicamentos:</strong> Ansiolíticos, analgésicos, y otros fármacos de uso común.</li>
+                    <li><strong>Cannabis:</strong> Un pequeño porcentaje reportó consumo ocasional o regular.</li>
+                </ul>
+            </div>
+
+            <div class="chapter-content">
+                <p>Lo interesante es la percepción de riesgo. Las familias sí distinguen entre diferentes sustancias:</p>
+
+                <p>Hay una <strong>alta percepción de riesgo</strong> para drogas ilícitas como cocaína, heroína, y drogas de síntesis. Casi todos las consideran muy peligrosas.</p>
+
+                <p>Pero para el <strong>alcohol y cannabis</strong>, la percepción es más ambigua. Muchas familias los ven como menos riesgosos, especialmente en consumo ocasional.</p>
+            </div>
+
+            <div class="infobox warning">
+                <div class="infobox-title">🚨 La Normalización del Riesgo</div>
+                <p>Cuando 14 familias reportan que el cannabis es "relativamente fácil de obtener", estamos viendo cómo cierta normalización se ha instalado. No significa que lo consuman, pero sí que está en su radar como algo accesible.</p>
+            </div>
+        </div>
+
+        <!-- CAPÍTULO 5: CONOCIMIENTO E INFORMACIÓN -->
+        <div class="chapter">
+            <div class="chapter-number">Capítulo 5</div>
+            <div class="chapter-title">¿Qué Saben las Familias? Información y Conocimiento</div>
+            <div class="chapter-content">
+                <p>Una cosa es consumir (o no consumir) sustancias, y otra muy distinta es tener información veraz sobre ellas. ¿Dónde aprenden las familias sobre drogas y prevención?</p>
+
+                <p>La respuesta moderna: <strong>medios digitales</strong>. Internet, redes sociales, páginas web, videos en YouTube. Las familias están buscando información online.</p>
+
+                <p>También mencionan profesionales de la salud y programas educativos. Pero el medio digital es claramente dominante.</p>
+            </div>
+
+            <div class="pullquote">
+                En la era de la información, las familias tienen acceso a más datos que nunca. El desafío no es la cantidad de información, sino la calidad.
+            </div>
+
+            <div class="chapter-content">
+                <p>¿Y qué tanto saben realmente? Les preguntamos sobre su nivel de conocimiento sobre drogas y adicciones. La mayoría reporta un nivel <strong>"Bueno"</strong> o <strong>"Muy Bueno"</strong>.</p>
+
+                <p>Pero aquí hay que ser cautelosos. Hay una diferencia entre sentir que sabes y realmente saber. Muchas personas sobreestiman su conocimiento sobre estos temas.</p>
+            </div>
+
+            <div class="infobox">
+                <div class="infobox-title">💡 El Desafío del Conocimiento</div>
+                <p>Tener información no es lo mismo que tener sabiduría. Puedes saber datos sobre drogas pero no saber cómo hablar con tus hijos sobre el tema. Puedes reconocer señales de alarma pero no saber cómo reaccionar. El conocimiento teórico necesita traducirse en herramientas prácticas.</p>
+            </div>
+        </div>
+
+        <!-- CAPÍTULO 6: ESTRÉS Y ESTRATEGIAS -->
+        <div class="chapter">
+            <div class="chapter-number">Capítulo 6</div>
+            <div class="chapter-title">El Estrés de la Vida Moderna: Cómo lo Manejan las Familias</div>
+            <div class="chapter-content">
+                <p>Preguntamos a las familias que calificaran su nivel de estrés actual en una escala del 1 al 5. El resultado fue revelador.</p>
+
+                <p>La mayoría —12 familias— reportaron un nivel <span class="stat-highlight">moderado de estrés (3 de 5)</span>. No están al límite, pero tampoco están tranquilos. Es ese estrés constante, de bajo nivel, que se ha convertido en la nueva normalidad.</p>
+
+                <p>Algunas familias reportaron niveles más altos (4 o 5 de 5), lo que indica situaciones de estrés significativo que probablemente afectan su calidad de vida y dinámica familiar.</p>
+            </div>
+
+            <div class="data-story">
+                <div class="data-story-title">💪 ¿Cómo Afrontan el Estrés?</div>
+                <p>La buena noticia: <span class="stat-highlight">59% de las familias</span> (19 familias) utilizan múltiples estrategias saludables para manejar el estrés:</p>
+                <ul class="narrative-list">
+                    <li><strong>Optimismo:</strong> Intentar ver el lado positivo de las situaciones</li>
+                    <li><strong>Apoyo social:</strong> Hablar con amigos, familia, buscar ayuda</li>
+                    <li><strong>Actividad física:</strong> Caminar, hacer deporte, moverse</li>
+                    <li><strong>Mindfulness:</strong> Técnicas de relajación, respiración, meditación</li>
+                    <li><strong>Organización:</strong> Hacer listas, planificar, dividir problemas grandes en pequeños</li>
+                </ul>
+            </div>
+
+            <div class="chapter-content">
+                <p>Esto es realmente alentador. Significa que la mayoría de las familias no está lidiando con el estrés de formas destructivas (consumo excesivo de alcohol, aislamiento, negación). Están usando herramientas saludables.</p>
+
+                <p>Pero hay familias que necesitan más apoyo. Aquellas que reportan niveles altos de estrés y que no tienen estrategias efectivas para manejarlo son candidatas prioritarias para intervenciones de apoyo psicológico.</p>
+            </div>
+        </div>
+
+        <!-- CAPÍTULO 7: ACTIVIDADES -->
+        <div class="chapter">
+            <div class="chapter-number">Capítulo 7</div>
+            <div class="chapter-title">El Día a Día: Cómo Pasan el Tiempo las Familias</div>
+            <div class="chapter-content">
+                <p>Finalmente, queríamos saber cómo pasan el tiempo las familias en su día a día. ¿Qué hacen con frecuencia? ¿Qué actividades forman parte de su rutina?</p>
+
+                <p>Las actividades más frecuentes (5-7 días a la semana) revelan mucho sobre la vida moderna:</p>
+            </div>
+
+            <div class="data-story">
+                <div class="data-story-title">🎯 Actividades Más Frecuentes</div>
+                <ul class="narrative-list">
+                    <li><strong>Escuchar música:</strong> La actividad más universal. Música mientras cocinas, mientras limpias, mientras trabajas. Es el soundtrack de la vida moderna.</li>
+                    
+                    <li><strong>Ver televisión/streaming:</strong> Después de un día largo, muchas familias se relajan frente a la pantalla. Series, películas, noticias.</li>
+                    
+                    <li><strong>Usar redes sociales:</strong> WhatsApp, Instagram, Facebook. Para bien o para mal, las redes sociales son parte integral de la vida diaria.</li>
+                    
+                    <li><strong>Tiempo en familia:</strong> Comidas juntos, conversaciones, ayuda con tareas. Muchas familias sí priorizan tiempo de calidad juntos.</li>
+                    
+                    <li><strong>Actividad física:</strong> Aunque no todas las familias, un porcentaje significativo hace ejercicio regular: caminar, ir al gimnasio, jugar deportes.</li>
+                </ul>
+            </div>
+
+            <div class="chapter-content">
+                <p>Lo que brilla por su ausencia son actividades creativas o de desarrollo personal: leer libros, aprender nuevas habilidades, hobbies creativos. El ritmo de vida moderno deja poco espacio para esto.</p>
+            </div>
+
+            <div class="infobox success">
+                <div class="infobox-title">✅ Fortalezas Identificadas</div>
+                <p>A pesar de los desafíos, estas familias muestran resiliencia. Tienen estrategias para el estrés, mantienen tiempo en familia, y la mayoría tiene una red de apoyo. Estas son las bases sobre las que podemos construir programas de prevención y apoyo.</p>
+            </div>
+        </div>
+
+        <!-- EPÍLOGO -->
+        <div class="chapter">
+            <div class="chapter-number">Epílogo</div>
+            <div class="chapter-title">¿Y Ahora Qué? Del Diagnóstico a la Acción</div>
+            <div class="chapter-content">
+                <p>Hemos conocido a 32 familias canarias. No son perfectas, pero ninguna familia lo es. Son madres y padres de clase media, con educación, que hacen malabares entre trabajo, crianza, y vida personal. Tienen fortalezas significativas y también áreas donde necesitan apoyo.</p>
+
+                <p>La información sobre consumo de sustancias nos dice que necesitamos programas de prevención realistas, no sermones. Programas que reconozcan que el policonsumo es una realidad, pero que ayuden a las familias a tomar decisiones informadas y a proteger a sus hijos.</p>
+
+                <p>Los datos sobre estrés nos muestran que muchas familias están bajo presión constante. Necesitan no solo información sobre salud, sino herramientas prácticas para manejar el estrés sin recurrir a sustancias o aislamiento.</p>
+
+                <p>Las familias solitarias —ese 9.4% sin red de apoyo— necesitan atención prioritaria. Son las más vulnerables y las que más se beneficiarían de redes comunitarias de apoyo.</p>
+            </div>
+
+            <div class="pullquote">
+                El objetivo no es juzgar a las familias, sino entenderlas profundamente para poder apoyarlas efectivamente.
+            </div>
+
+            <div class="chapter-content">
+                <p>Este estudio es solo el comienzo. Ahora que conocemos la realidad de estas familias, podemos diseñar intervenciones específicas, programas de prevención realistas, y redes de apoyo que realmente respondan a sus necesidades.</p>
+
+                <p>Porque al final del día, estas 32 familias representan a miles de familias canarias. Y si podemos ayudarlas a estar más saludables, más informadas, y más conectadas, estaremos construyendo una comunidad más fuerte para la próxima generación.</p>
+            </div>
+        </div>
+
+        <!-- PIE DE PÁGINA -->
+        <div class="story-footer">
+            <p><strong>Programa de Promoción de la Salud y Prevención de Adicciones</strong></p>
+            <p>Centros Educativos de Canarias</p>
+            <p>España • 2024-2025</p>
+            <p style="margin-top: 20px; font-size: 12px; opacity: 0.7;">
+                Este informe narrativo está basado en el análisis cuantitativo de 32 familias participantes,<br>
+                abarcando aspectos demográficos, de salud, consumo, conocimiento y bienestar familiar.
+            </p>
+        </div>
+
+    </div>
+
+    <script>
+        // Barra de progreso de lectura
+        window.addEventListener('scroll', function() {
+            const windowHeight = window.innerHeight;
+            const documentHeight = document.documentElement.scrollHeight;
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            const scrollPercent = (scrollTop / (documentHeight - windowHeight)) * 100;
+            
+            document.getElementById('readingProgress').style.width = scrollPercent + '%';
+        });
+    </script>
+</body>
+</html>
