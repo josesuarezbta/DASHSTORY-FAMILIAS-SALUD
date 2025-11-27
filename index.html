@@ -206,6 +206,133 @@
             margin-bottom: 20px;
         }
 
+        /* SISTEMA DE COMENTARIOS */
+        .comments-section {
+            margin-top: 80px;
+            padding: 40px;
+            background: #f9f9f9;
+            border-radius: 12px;
+            border: 2px solid #e0e0e0;
+        }
+
+        .comments-title {
+            font-size: 32px;
+            color: #1a1a2e;
+            margin-bottom: 30px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .comment-form {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+        }
+
+        .comment-textarea {
+            width: 100%;
+            min-height: 120px;
+            padding: 15px;
+            font-size: 16px;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            resize: vertical;
+            margin-bottom: 15px;
+            transition: border-color 0.3s;
+        }
+
+        .comment-textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .comment-submit {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 40px;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .comment-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .comment-submit:active {
+            transform: translateY(0);
+        }
+
+        .comment-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .comments-list {
+            margin-top: 30px;
+        }
+
+        .comment-item {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border-left: 4px solid #667eea;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .comment-date {
+            font-size: 12px;
+            color: #999;
+            margin-bottom: 8px;
+            font-style: italic;
+        }
+
+        .comment-text {
+            font-size: 16px;
+            color: #444;
+            line-height: 1.6;
+            white-space: pre-wrap;
+        }
+
+        .loading-message {
+            text-align: center;
+            padding: 20px;
+            color: #667eea;
+            font-style: italic;
+        }
+
+        .error-message {
+            text-align: center;
+            padding: 20px;
+            color: #e94560;
+            font-style: italic;
+        }
+
+        .success-message {
+            text-align: center;
+            padding: 15px;
+            background: #e8f5e9;
+            color: #2e7d32;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            display: none;
+        }
+
+        .no-comments {
+            text-align: center;
+            padding: 30px;
+            color: #999;
+            font-style: italic;
+        }
+
         /* PIE DE PÁGINA */
         .story-footer {
             margin-top: 80px;
@@ -294,10 +421,8 @@
     </style>
 </head>
 <body>
-    <!-- BARRA DE PROGRESO -->
     <div class="reading-progress" id="readingProgress"></div>
 
-    <!-- HEADER -->
     <div class="article-header">
         <div class="article-title">
             Familias Canarias:<br>
@@ -312,10 +437,8 @@
         </div>
     </div>
 
-    <!-- CONTENIDO PRINCIPAL -->
     <div class="story-container">
 
-        <!-- INTRODUCCIÓN -->
         <div class="chapter">
             <div class="chapter-number">Introducción</div>
             <div class="chapter-title">Conociendo a Nuestras Familias</div>
@@ -328,7 +451,6 @@
             </div>
         </div>
 
-        <!-- CAPÍTULO 1: QUIÉNES SON -->
         <div class="chapter">
             <div class="chapter-number">Capítulo 1</div>
             <div class="chapter-title">Quiénes Son: El Retrato de las Familias</div>
@@ -372,7 +494,6 @@
             </div>
         </div>
 
-        <!-- CAPÍTULO 2: SALUD Y ALIMENTACIÓN -->
         <div class="chapter">
             <div class="chapter-number">Capítulo 2</div>
             <div class="chapter-title">Cómo Viven: Salud, Alimentación y Bienestar</div>
@@ -441,7 +562,6 @@
             </div>
         </div>
 
-        <!-- CAPÍTULO 3: EDAD Y CONTEXTO -->
         <div class="chapter">
             <div class="chapter-number">Capítulo 3</div>
             <div class="chapter-title">El Factor Edad: ¿Quiénes Están Criando a la Próxima Generación?</div>
@@ -456,7 +576,6 @@
             </div>
         </div>
 
-        <!-- CAPÍTULO 4: CONSUMO DE SUSTANCIAS -->
         <div class="chapter">
             <div class="chapter-number">Capítulo 4</div>
             <div class="chapter-title">La Verdad Incómoda: Consumo de Sustancias en las Familias</div>
@@ -493,7 +612,6 @@
             </div>
         </div>
 
-        <!-- CAPÍTULO 5: CONOCIMIENTO E INFORMACIÓN -->
         <div class="chapter">
             <div class="chapter-number">Capítulo 5</div>
             <div class="chapter-title">¿Qué Saben las Familias? Información y Conocimiento</div>
@@ -521,7 +639,6 @@
             </div>
         </div>
 
-        <!-- CAPÍTULO 6: ESTRÉS Y ESTRATEGIAS -->
         <div class="chapter">
             <div class="chapter-number">Capítulo 6</div>
             <div class="chapter-title">El Estrés de la Vida Moderna: Cómo lo Manejan las Familias</div>
@@ -552,7 +669,6 @@
             </div>
         </div>
 
-        <!-- CAPÍTULO 7: ACTIVIDADES -->
         <div class="chapter">
             <div class="chapter-number">Capítulo 7</div>
             <div class="chapter-title">El Día a Día: Cómo Pasan el Tiempo las Familias</div>
@@ -587,7 +703,6 @@
             </div>
         </div>
 
-        <!-- EPÍLOGO -->
         <div class="chapter">
             <div class="chapter-number">Epílogo</div>
             <div class="chapter-title">¿Y Ahora Qué? Del Diagnóstico a la Acción</div>
@@ -612,7 +727,28 @@
             </div>
         </div>
 
-        <!-- PIE DE PÁGINA -->
+        <div class="comments-section">
+            <div class="comments-title">💬 Comentarios</div>
+            
+            <div class="comment-form">
+                <div class="success-message" id="successMessage">
+                    ✅ Comentario guardado correctamente
+                </div>
+                <textarea 
+                    id="commentTextarea" 
+                    class="comment-textarea" 
+                    placeholder="Escribe tu comentario aquí..."
+                ></textarea>
+                <button onclick="submitComment()" class="comment-submit" id="submitButton">
+                    Enviar Comentario
+                </button>
+            </div>
+
+            <div class="comments-list" id="commentsList">
+                <div class="loading-message">Cargando comentarios...</div>
+            </div>
+        </div>
+
         <div class="story-footer">
             <p><strong>Programa de Promoción de la Salud y Prevención de Adicciones</strong></p>
             <p>Centros Educativos de Canarias</p>
@@ -634,6 +770,138 @@
             const scrollPercent = (scrollTop / (documentHeight - windowHeight)) * 100;
             
             document.getElementById('readingProgress').style.width = scrollPercent + '%';
+        });
+
+        // ==========================================
+        // SISTEMA DE COMENTARIOS
+        // ==========================================
+        
+        // ⚠️ PEGA AQUÍ TU NUEVA URL DEL DEPLOYMENT (terminada en /exec)
+        // Ejemplo: const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwbTohqFrPbGPP083DPs8X3vS-H_tSSRoQk7zYMXCUJ_UaaDQTEPBN3ruRpu0AfCkBw/exec';
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwbTohqFrPbGPP083DPs8X3vS-H_tSSRoQk7zYMXCUJ_UaaDQTEPBN3ruRpu0AfCkBw/exec';
+        
+        // ID único de este dashboard
+        const DASHBOARD_ID = 'salud';
+
+        // Cargar comentarios al inicio
+        document.addEventListener('DOMContentLoaded', function() {
+            loadComments();
+        });
+
+        // Función para cargar comentarios desde Google Sheets
+        async function loadComments() {
+            const commentsList = document.getElementById('commentsList');
+            
+            if (SCRIPT_URL === 'AQUÍ_VA_TU_URL_DE_APPS_SCRIPT') {
+                console.warn('URL del script no configurada');
+                return;
+            }
+
+            try {
+                const response = await fetch(SCRIPT_URL + '?action=get&dashboardId=' + DASHBOARD_ID);
+                const data = await response.json();
+                
+                if (data.comments && data.comments.length > 0) {
+                    commentsList.innerHTML = '';
+                    data.comments.forEach(comment => {
+                        const commentElement = createCommentElement(comment);
+                        commentsList.appendChild(commentElement);
+                    });
+                } else {
+                    commentsList.innerHTML = '<div class="no-comments">Aún no hay comentarios. ¡Sé el primero en comentar!</div>';
+                }
+            } catch (error) {
+                console.error('Error al cargar comentarios:', error);
+                commentsList.innerHTML = '<div class="error-message">Error al cargar comentarios. Por favor, intenta de nuevo más tarde.</div>';
+            }
+        }
+
+        // Función para crear elemento HTML de comentario
+        function createCommentElement(comment) {
+            const div = document.createElement('div');
+            div.className = 'comment-item';
+            
+            const dateDiv = document.createElement('div');
+            dateDiv.className = 'comment-date';
+            dateDiv.textContent = comment.date;
+            
+            const textDiv = document.createElement('div');
+            textDiv.className = 'comment-text';
+            textDiv.textContent = comment.text;
+            
+            div.appendChild(dateDiv);
+            div.appendChild(textDiv);
+            
+            return div;
+        }
+
+        // Función para enviar comentario
+        async function submitComment() {
+            const textarea = document.getElementById('commentTextarea');
+            const submitButton = document.getElementById('submitButton');
+            const successMessage = document.getElementById('successMessage');
+            const commentText = textarea.value.trim();
+            
+            if (SCRIPT_URL === 'AQUÍ_VA_TU_URL_DE_APPS_SCRIPT') {
+                alert('Falta configurar la URL del script en el código HTML');
+                return;
+            }
+
+            if (!commentText) {
+                alert('Por favor, escribe un comentario antes de enviar.');
+                return;
+            }
+            
+            // Deshabilitar botón mientras se envía
+            submitButton.disabled = true;
+            submitButton.textContent = 'Enviando...';
+            
+            try {
+                // CAMBIO AQUÍ: Usamos text/plain para evitar el bloqueo CORS de Google Apps Script
+                const response = await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'text/plain;charset=utf-8', 
+                    },
+                    body: JSON.stringify({
+                        action: 'add',
+                        dashboardId: DASHBOARD_ID,
+                        comment: commentText
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    // Mostrar mensaje de éxito
+                    successMessage.style.display = 'block';
+                    setTimeout(() => {
+                        successMessage.style.display = 'none';
+                    }, 3000);
+                    
+                    // Limpiar textarea
+                    textarea.value = '';
+                    
+                    // Recargar comentarios
+                    loadComments();
+                } else {
+                    alert('Error al guardar el comentario. Por favor, intenta de nuevo.');
+                }
+            } catch (error) {
+                console.error('Error al enviar comentario:', error);
+                alert('Error al enviar el comentario. Por favor, verifica tu conexión e intenta de nuevo.');
+            } finally {
+                // Rehabilitar botón
+                submitButton.disabled = false;
+                submitButton.textContent = 'Enviar Comentario';
+            }
+        }
+
+        // Permitir enviar con Ctrl+Enter o Cmd+Enter
+        document.getElementById('commentTextarea').addEventListener('keydown', function(e) {
+            if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+                submitComment();
+            }
         });
     </script>
 </body>
